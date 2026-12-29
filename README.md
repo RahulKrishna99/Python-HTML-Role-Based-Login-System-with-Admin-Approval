@@ -1,6 +1,6 @@
 # 🔐 Python & HTML Authentication Web Application
 
-A complete, self-contained **Flask + SQLite + HTML/CSS/JS** authentication system featuring single-screen login with **4-Digit PIN** or **Complex Password** enforcement, real-time restriction warnings, **Admin approval workflows** for new registrations and password resets, **Excel (`.xlsx`) export**, persistent local storage (`users.db` + JSON backup), a **🎨 Appearance** theme/layout switcher (`localStorage`), and **Windows `.bat` scripts** for one-click server control.
+A complete, self-contained **Flask + SQLite + HTML/CSS/JS** authentication system featuring single-screen login with **4-Digit PIN** or **Complex Password** enforcement, real-time restriction warnings, **Admin approval workflows** for new registrations and password resets, **Excel (`.xlsx`) export**, persistent local storage (`users.db` + JSON backup), a **🎨 Appearance** theme/layout switcher (`localStorage`), and **Windows `.bat` scripts** for one-click Python setup and server control.
 
 ---
 
@@ -25,7 +25,12 @@ A complete, self-contained **Flask + SQLite + HTML/CSS/JS** authentication syste
 * **🎨 Appearance Switcher (`localStorage` persisted):**
   * **4 Color Themes:** *Clean Daylight* (default), *Midnight Studio*, *OLED Pitch Black*, and *Cyber Emerald*.
   * **2 Workspace Layouts:** *Split Side-by-Side* and *Centered Single Column*.
-* **One-Click Windows Batch Scripts:** `run_app.bat`, `stop_app.bat`, and `restart_app.bat` to manage the server on port `5000`.
+* **Automated Setup & Server Management Scripts (`.bat`):**
+  * `setup_python.bat` — Checks Python, installs **Python 3.12** via `winget` if missing, upgrades `pip`, installs dependencies, and initializes the database.
+  * `setup.bat` — Verifies existing Python installation, checks `templates/`, installs `flask` & `openpyxl`, and initializes `users.db`.
+  * `run_app.bat` — Installs missing packages, launches the server on port `5000`, and opens the browser.
+  * `restart_app.bat` — Cleanly stops and restarts the server on port `5000`.
+  * `stop_app.bat` — Terminates the running server on port `5000`.
 
 ---
 
@@ -40,11 +45,12 @@ A complete, self-contained **Flask + SQLite + HTML/CSS/JS** authentication syste
 | **Display** | 1024 × 768 resolution | 1366 × 768 or 1920 × 1080 (Full HD for full-width Admin Panel) |
 | **Network** | Not required (runs locally on `127.0.0.1`) | Standard LAN/Wi-Fi (optional for package installation) |
 
-### Software Requirements
+### Software Requirements & Recommended Python Versions
 | Software / Dependency | Version / Details |
 | :--- | :--- |
 | **Operating System** | Windows 10 / 11 *(for `.bat` scripts)*; macOS or Linux *(run manually via `python3 app.py`)* |
-| **Python** | Python **3.8** or higher (tested on Python 3.12) |
+| **Python (Recommended)** | **Python 3.14** *(best new setup)* or **Python 3.12** *(stable & auto-installed by `setup_python.bat`)* |
+| **Python (Minimum)** | Python **3.11+** *(avoid Python 3.10 and older, which reached end of life)* |
 | **Flask** | `flask` (Web framework & templating engine) |
 | **OpenPyXL** | `openpyxl` (Excel `.xlsx` report generation) |
 | **Database** | SQLite 3 (built into Python standard library — no separate server needed) |
@@ -57,9 +63,11 @@ A complete, self-contained **Flask + SQLite + HTML/CSS/JS** authentication syste
 ```text
 Auth App Project 1/
 ├── app.py                      # Flask backend, validation & SQLite/JSON storage logic
-├── run_app.bat                 # Windows script to install packages, start server & open browser
-├── stop_app.bat                # Windows script to stop the server on port 5000
+├── setup_python.bat            # Auto-installs Python 3.12 (via winget) + packages + DB init
+├── setup.bat                   # First-time project setup (checks Python, installs packages, DB init)
+├── run_app.bat                 # Windows script to start server & open browser
 ├── restart_app.bat             # Windows script to restart the server cleanly
+├── stop_app.bat                # Windows script to stop the server on port 5000
 ├── users.db                    # Auto-created SQLite database (persistent)
 ├── users_local_backup.json     # Auto-synced readable JSON backup
 └── templates/
@@ -77,13 +85,14 @@ Auth App Project 1/
 
 ## 🚀 Installation & Usage
 
-### Option 1: One-Click Run (Windows)
+### Option 1: One-Click Automated Setup & Run (Windows)
 1. Clone or download this repository to your computer.
-2. Double-click **`run_app.bat`**.
-   * Automatically installs `flask` and `openpyxl`.
-   * Starts the local Flask server at `http://127.0.0.1:5000`.
-   * Opens the web app in your default browser.
-3. Use **`stop_app.bat`** to stop the server or **`restart_app.bat`** to restart it anytime.
+2. **If Python is NOT installed yet:** Double-click **`setup_python.bat`**.
+   * Automatically installs **Python 3.12** via `winget` (or opens the official download page if `winget` is unavailable).
+   * Once installed, close the window and double-click **`setup_python.bat`** again to install `flask` and `openpyxl` and initialize the database.
+3. **If Python is already installed:** Double-click **`setup.bat`** to verify dependencies and initialize `users.db` and `users_local_backup.json`.
+4. Double-click **`run_app.bat`** to launch the server at `http://127.0.0.1:5000` and open it in your browser.
+5. Use **`restart_app.bat`** to restart or **`stop_app.bat`** to stop the server anytime.
 
 ### Option 2: Manual Setup (Windows / macOS / Linux)
 1. Open a terminal inside the project folder.
